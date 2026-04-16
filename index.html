@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator NLP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculator">
+    
+    <div id="popup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <p id="popupText"></p>
+    </div>
+</div>
+
+    <!-- HASIL -->
+    <div id="result">0</div>
+
+    <!-- INPUT NLP -->
+    <input type="text" id="inputBox" placeholder="Tanya atau hitung...">
+
+    <div class="buttons">
+        <button onclick="clearAll()">AC</button>
+        <button onclick="deleteLast()">⌫</button>
+        <button onclick="input('%')">%</button>
+        <button onclick="input('/')">÷</button>
+
+        <button onclick="input('7')">7</button>
+        <button onclick="input('8')">8</button>
+        <button onclick="input('9')">9</button>
+        <button onclick="input('*')">×</button>
+
+        <button onclick="input('4')">4</button>
+        <button onclick="input('5')">5</button>
+        <button onclick="input('6')">6</button>
+        <button onclick="input('-')">−</button>
+
+        <button onclick="input('1')">1</button>
+        <button onclick="input('2')">2</button>
+        <button onclick="input('3')">3</button>
+        <button onclick="input('+')">+</button>
+
+        <button onclick="input('0')" class="zero">0</button>
+        <button onclick="calculate()" class="equal">=</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<h2 class="title">🔥 STI Kalkulator</h2>
+</body>
+</html>

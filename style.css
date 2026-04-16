@@ -1,0 +1,171 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #000, #111, #000);
+    color: white;
+}
+
+/* CONTAINER */
+.calculator {
+    width: 340px;
+    padding: 20px;
+    border-radius: 25px;
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(15px);
+    box-shadow: 
+        0 0 25px rgba(255, 106, 0, 0.3),
+        inset 0 0 10px rgba(255, 106, 0, 0.2);
+    transition: 0.3s;
+}
+
+.calculator:hover {
+    transform: scale(1.02);
+}
+
+/* HASIL */
+#result {
+    font-size: 38px;
+    text-align: right;
+    margin-bottom: 10px;
+    color: #fff;
+    min-height: 50px;
+}
+
+/* INPUT */
+#inputBox {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: none;
+    background: #111;
+    color: #aaa;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#inputBox:focus {
+    box-shadow: 0 0 10px #ff6a00;
+    color: #fff;
+}
+
+/* BUTTON GRID */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* BUTTON STYLE */
+button {
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #111, #1a1a1a);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+
+/* HOVER */
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.8);
+}
+
+/* CLICK */
+button:active {
+    transform: scale(0.95);
+}
+
+/* OPERATOR */
+button:nth-child(4n),
+.equal {
+    background: linear-gradient(145deg, #ff6a00, #ff8c42);
+    color: white;
+    box-shadow: 0 0 10px rgba(255,106,0,0.7);
+}
+
+/* ZERO & EQUAL */
+.zero {
+    grid-column: span 2;
+    border-radius: 30px;
+}
+
+.equal {
+    grid-column: span 2;
+    border-radius: 30px;
+}
+
+/* ANIMASI HALUS */
+@keyframes glow {
+    0% { box-shadow: 0 0 5px #ff6a00; }
+    50% { box-shadow: 0 0 20px #ff6a00; }
+    100% { box-shadow: 0 0 5px #ff6a00; }
+}
+
+.equal:hover {
+    animation: glow 1s infinite;
+}
+.title {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #ff6a00;
+}
+/* POPUP BACKGROUND */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+/* POPUP BOX */
+.popup-content {
+    background: #111;
+    padding: 25px;
+    border-radius: 15px;
+    width: 300px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 0 20px #ff6a00;
+    animation: muncul 0.3s ease;
+}
+
+/* ANIMASI */
+@keyframes muncul {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* TOMBOL CLOSE */
+.close {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+}
